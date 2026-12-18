@@ -1,0 +1,473 @@
+// Soal 1: Polimorfisme
+class Bentuk {
+    double luas() {
+        return 0;
+    }
+}
+
+class PersegiPanjang extends Bentuk {
+    double panjang, lebar;
+
+    PersegiPanjang(double panjang, double lebar) {
+        this.panjang = panjang;
+        this.lebar = lebar;
+    }
+
+    @Override
+    double luas() {
+        return panjang * lebar;
+    }
+}
+
+class BujurSangkar extends Bentuk {
+    double sisi;
+
+    BujurSangkar(double sisi) {
+        this.sisi = sisi;
+    }
+
+    @Override
+    double luas() {
+        return sisi * sisi;
+    }
+}
+
+class Segitiga extends Bentuk {
+    double alas, tinggi;
+
+    Segitiga(double alas, double tinggi) {
+        this.alas = alas;
+        this.tinggi = tinggi;
+    }
+
+    @Override
+    double luas() {
+        return 0.5 * alas * tinggi;
+    }
+}
+
+class Lingkaran extends Bentuk {
+    double jariJari;
+
+    Lingkaran(double jariJari) {
+        this.jariJari = jariJari;
+    }
+
+    @Override
+    double luas() {
+        return Math.PI * jariJari * jariJari;
+    }
+}
+
+public class Soal1 {
+    public static void main(String[] args) {
+        // Instansiasi objek dari setiap kelas turunan
+        Bentuk persegiPanjang = new PersegiPanjang(10, 5);
+        Bentuk bujurSangkar = new BujurSangkar(4);
+        Bentuk segitiga = new Segitiga(6, 8);
+        Bentuk lingkaran = new Lingkaran(7);
+
+        Bentuk[] daftar = {persegiPanjang, bujurSangkar, segitiga, lingkaran};
+
+        for (Bentuk b : daftar) {
+            System.out.printf("Luas %s = %.2f%n", b.getClass().getSimpleName(), b.luas());
+        }
+    }
+}
+
+interface DataUniversitas {
+    String namaUniversitas();
+    String alamat();
+    String telepon();
+    String provinsi();
+    String negara();
+}
+
+class UniversitasCianjur implements DataUniversitas {
+    @Override
+    public String namaUniversitas() {
+        return "Universitas Suryakancana";
+    }
+
+    @Override
+    public String alamat() {
+        return "Pasir Gede";
+    }
+
+    @Override
+    public String telepon() {
+        return "08123-3210-3123";
+    }
+
+    @Override
+    public String provinsi() {
+        return "Jawa Barat";
+    }
+
+    @Override
+    public String negara() {
+        return "Indonesia";
+    }
+}
+
+public class Soal2 {
+    public static void main(String[] args) {
+        DataUniversitas data = new UniversitasCianjur();
+
+        System.out.println("Data Universitas Cianjur");
+        System.out.println("Nama Universitas : " + data.namaUniversitas());
+        System.out.println("Alamat           : " + data.alamat());
+        System.out.println("Telepon          : " + data.telepon());
+        System.out.println("Provinsi         : " + data.provinsi());
+        System.out.println("Negara           : " + data.negara());
+    }
+}
+
+
+package TugasPraktikum10;
+
+// Soal Lanjutan nomor 3
+public class Soal3 {
+    static class Produk {
+        public String judul;
+        public String penulis;
+
+        Produk(String judul, String penulis) {
+            this.judul = judul;
+            this.penulis = penulis;
+        }
+
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis;
+        }
+    }
+
+    static class Komik extends Produk {
+        private int jumlahHalaman;
+
+        Komik(int jumlahHalaman, String judul, String penulis) {
+            super(judul, penulis);
+            this.jumlahHalaman = jumlahHalaman;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Jumlah halaman: " + jumlahHalaman;
+        }
+    }
+
+    static class Games extends Produk {
+        private int waktuMain;
+
+        Games(int waktuMain, String judul, String penulis) {
+            super(judul, penulis);
+            this.waktuMain = waktuMain;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Waktu main: " + waktuMain + " jam";
+        }
+    }
+
+    public static void main(String[] args) {
+        Produk komik = new Komik(192, "Naruto", "Masashi Kishimoto");
+        Produk game = new Games(50, "Uncharted", "Neil Druckmann");
+
+        System.out.println(komik.getInfoProduk());
+        System.out.println(game.getInfoProduk());
+    }
+}
+
+
+
+package TugasPraktikum10;
+
+// Soal Lanjutan nomor 4
+public class Soal4 {
+    static class Produk {
+        protected String judul;
+        protected String penulis;
+
+        Produk(String judul, String penulis) {
+            this.judul = judul;
+            this.penulis = penulis;
+        }
+
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis;
+        }
+    }
+
+    static class Komik extends Produk {
+        private int jumlahHalaman;
+
+        Komik(int jumlahHalaman, String judul, String penulis) {
+            super(judul, penulis);
+            this.jumlahHalaman = jumlahHalaman;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Jumlah halaman: " + jumlahHalaman;
+        }
+    }
+
+    static class Games extends Produk {
+        private int waktuMain;
+
+        Games(int waktuMain, String judul, String penulis) {
+            super(judul, penulis);
+            this.waktuMain = waktuMain;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Waktu main: " + waktuMain + " jam";
+        }
+    }
+
+    public static void main(String[] args) {
+        Produk komik = new Komik(192, "Naruto", "Masashi Kishimoto");
+        Produk game = new Games(50, "Uncharted", "Neil Druckmann");
+
+        System.out.println(komik.getInfoProduk());
+        System.out.println(game.getInfoProduk());
+    }
+}
+
+
+
+package TugasPraktikum10;
+
+
+// Soal Lanjutan nomor 5
+public class Soal5 {
+    static class Produk {
+        protected String judul;
+        protected String penulis;
+
+        Produk(String judul, String penulis) {
+            this.judul = judul;
+            this.penulis = penulis;
+        }
+
+        public String getJudul() {
+            return judul;
+        }
+
+        public void setJudul(String judul) {
+            this.judul = judul;
+        }
+
+        public String getPenulis() {
+            return penulis;
+        }
+
+        public void setPenulis(String penulis) {
+            this.penulis = penulis;
+        }
+        
+        
+        
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis;
+        }
+    }
+
+    static class Komik extends Produk {
+        private int jumlahHalaman;
+
+        Komik(int jumlahHalaman, String judul, String penulis) {
+            super(judul, penulis);
+            this.jumlahHalaman = jumlahHalaman;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Jumlah halaman: " + jumlahHalaman;
+        }
+    }
+
+    static class Games extends Produk {
+        private int waktuMain;
+
+        Games(int waktuMain, String judul, String penulis) {
+            super(judul, penulis);
+            this.waktuMain = waktuMain;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Waktu main: " + waktuMain + " jam";
+        }
+    }
+
+    public static void main(String[] args) {
+        Produk komik = new Komik(192, "Naruto", "Masashi Kishimoto");
+        Produk game = new Games(50, "Uncharted", "Neil Druckmann");
+
+        System.out.println(komik.getInfoProduk());
+        System.out.println(game.getInfoProduk());
+    }
+}
+
+
+
+package TugasPraktikum10;
+
+// Soal Lanjutan nomor 6
+public class Soal6 {
+    static abstract class Produk {
+        protected String judul;
+        protected String penulis;
+
+        Produk(String judul, String penulis) {
+            this.judul = judul;
+            this.penulis = penulis;
+        }
+
+        public String getJudul() { return judul; }
+        public void setJudul(String judul) { this.judul = judul; }
+        public String getPenulis() { return penulis; }
+        public void setPenulis(String penulis) { this.penulis = penulis; }
+
+        public abstract String getInfoProduk();
+    }
+
+    static class Komik extends Produk {
+        private int jumlahHalaman;
+
+        Komik(int jumlahHalaman, String judul, String penulis) {
+            super(judul, penulis);
+            this.jumlahHalaman = jumlahHalaman;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Jumlah halaman: " + jumlahHalaman;
+        }
+    }
+
+    static class Games extends Produk {
+        private int waktuMain;
+
+        Games(int waktuMain, String judul, String penulis) {
+            super(judul, penulis);
+            this.waktuMain = waktuMain;
+        }
+
+        @Override
+        public String getInfoProduk() {
+            return "Judul: " + judul + ", Penulis: " + penulis
+                    + ", Waktu main: " + waktuMain + " jam";
+        }
+    }
+
+    public static void main(String[] args) {
+        Produk komik = new Komik(192, "Naruto", "Masashi Kishimoto");
+        Produk game = new Games(50, "Uncharted", "Neil Druckmann");
+
+        System.out.println(komik.getInfoProduk());
+        System.out.println(game.getInfoProduk());
+        komik.setJudul("Naruto Shippuden");
+        System.out.println("Judul baru: " + komik.getJudul());
+        System.out.println(komik.getInfoProduk());
+    }
+}
+
+
+package TugasPraktikum10;
+
+// Soal 7: Diagram kelas Kendaraan
+class Kendaraan {
+    public String model;
+
+    public Kendaraan(String model) {
+        this.model = model;
+    }
+
+    public void informasi() {
+        System.out.println("Model : " + model);
+    }
+}
+
+class Mobil extends Kendaraan {
+    public String nama, jenis;
+
+    public Mobil(String model, String nama, String jenis) {
+        super(model);
+        this.nama = nama;
+        this.jenis = jenis;
+    }
+
+    @Override
+    public void informasi() {
+        System.out.println("== Mobil ==");
+        super.informasi();
+        System.out.println("Nama  : " + nama);
+        System.out.println("Jenis : " + jenis);
+    }
+}
+
+class Pesawat extends Kendaraan {
+    public String nama, jenis;
+
+    public Pesawat(String model, String nama, String jenis) {
+        super(model);
+        this.nama = nama;
+        this.jenis = jenis;
+    }
+
+    @Override
+    public void informasi() {
+        System.out.println("== Pesawat ==");
+        super.informasi();
+        System.out.println("Nama  : " + nama);
+        System.out.println("Jenis : " + jenis);
+    }
+}
+
+class KapalLaut extends Kendaraan {
+    public String nama, jenis;
+
+    public KapalLaut(String model, String nama, String jenis) {
+        super(model);
+        this.nama = nama;
+        this.jenis = jenis;
+    }
+
+    @Override
+    public void informasi() {
+        System.out.println("== Kapal Laut ==");
+        super.informasi();
+        System.out.println("Nama  : " + nama);
+        System.out.println("Jenis : " + jenis);
+    }
+}
+
+public class Soal7 {
+    public Soal7() {
+        Kendaraan[] daftar = {
+            new Mobil("Sedan", "Toyota Camry", "Darat"),
+            new Pesawat("Boeing 737", "Garuda Indonesia", "Udara"),
+            new KapalLaut("Feri", "KMP Portlink", "Laut")
+        };
+
+        for (Kendaraan k : daftar) {
+            k.informasi();
+            System.out.println();
+        }
+    }
+
+    public static void main(String[] args) {
+        new Soal7();
+    }
+}
